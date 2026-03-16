@@ -13,24 +13,24 @@ const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000/api'
 const fallbackCategories = [
   {
     id: 1,
-    slug: 'modest-essentials',
-    name: 'Modest Essentials',
+    slug: 'festive-pret',
+    name: 'Festive Pret',
     items: '128 pieces',
     image:
       'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
   },
   {
     id: 2,
-    slug: 'street-luxe',
-    name: 'Street Luxe',
+    slug: 'bridal-luxe',
+    name: 'Bridal Luxe',
     items: '92 pieces',
     image:
       'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80',
   },
   {
     id: 3,
-    slug: 'heritage-home',
-    name: 'Heritage Home',
+    slug: 'menswear-classic',
+    name: 'Menswear Classic',
     items: '64 pieces',
     image:
       'https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=900&q=80',
@@ -40,39 +40,39 @@ const fallbackCategories = [
 const fallbackProducts = [
   {
     id: 1,
-    name: 'Aurora Knit Set',
-    price: '128.00',
-    description: 'Sage and sand',
+    name: 'Zari Kurta Set',
+    price: '12800',
+    description: 'Festive embroidery with tonal trousers',
     image_url:
       'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80',
-    category: { id: 1, slug: 'modest-essentials', name: 'Modest Essentials' },
+    category: { id: 1, slug: 'festive-pret', name: 'Festive Pret' },
   },
   {
     id: 2,
-    name: 'Atlas Carryall',
-    price: '86.00',
-    description: 'Pebble leather',
+    name: 'Lehenga Dupatta Edit',
+    price: '86000',
+    description: 'Handworked bridal shimmer',
     image_url:
       'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=80',
-    category: { id: 2, slug: 'street-luxe', name: 'Street Luxe' },
+    category: { id: 2, slug: 'bridal-luxe', name: 'Bridal Luxe' },
   },
   {
     id: 3,
-    name: 'Muse Ceramic Set',
-    price: '54.00',
-    description: 'Hand glazed',
+    name: 'Ajrak Waistcoat',
+    price: '5400',
+    description: 'Heritage motifs with modern tailoring',
     image_url:
       'https://images.unsplash.com/photo-1459156212016-c812468e2115?auto=format&fit=crop&w=900&q=80',
-    category: { id: 3, slug: 'heritage-home', name: 'Heritage Home' },
+    category: { id: 3, slug: 'menswear-classic', name: 'Menswear Classic' },
   },
   {
     id: 4,
-    name: 'Marina Sneakers',
-    price: '142.00',
-    description: 'Cloud white',
+    name: 'Peshawari Chappal',
+    price: '14200',
+    description: 'Handcrafted leather classic',
     image_url:
       'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80',
-    category: { id: 2, slug: 'street-luxe', name: 'Street Luxe' },
+    category: { id: 3, slug: 'menswear-classic', name: 'Menswear Classic' },
   },
 ]
 
@@ -99,7 +99,7 @@ function App() {
   const [products, setProducts] = useState(fallbackProducts)
   const [cart, setCart] = useState({ items: [], total: 0 })
   const [orders, setOrders] = useState([])
-  const [token, setToken] = useState(() => localStorage.getItem('atlas_token') || '')
+  const [token, setToken] = useState(() => localStorage.getItem('ebazar_token') || '')
   const [status, setStatus] = useState('')
   const [registerForm, setRegisterForm] = useState({ username: '', email: '', password: '' })
   const [loginForm, setLoginForm] = useState({ username: '', password: '' })
@@ -183,7 +183,7 @@ function App() {
         method: 'POST',
         body: JSON.stringify(loginForm),
       })
-      localStorage.setItem('atlas_token', data.access)
+      localStorage.setItem('ebazar_token', data.access)
       setToken(data.access)
       setStatus('Welcome back. Your cart is synced.')
       setLoginForm({ username: '', password: '' })
@@ -193,7 +193,7 @@ function App() {
   }
 
   const handleLogout = () => {
-    localStorage.removeItem('atlas_token')
+    localStorage.removeItem('ebazar_token')
     setToken('')
     setCart({ items: [], total: 0 })
     setOrders([])
@@ -275,7 +275,7 @@ function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="logo">Atlas Market</div>
+        <div className="logo">eBazar</div>
         <nav className="nav">
           <Link to="/">Home</Link>
           <Link to="/shop">Shop</Link>
@@ -347,8 +347,8 @@ function App() {
 
       <footer className="footer">
         <div>
-          <h3>Atlas Market</h3>
-          <p>Luxury commerce built with React, Django REST, and JWT security.</p>
+          <h3>eBazar</h3>
+          <p>Pakistani fashion commerce built with React, Django REST, and JWT security.</p>
         </div>
         <div className="footer-links">
           <Link to="/shop">Shop</Link>

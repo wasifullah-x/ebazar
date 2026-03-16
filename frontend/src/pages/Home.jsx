@@ -83,7 +83,7 @@ function Home({ categories, products, addToCart }) {
           <p className="eyebrow">New season drop</p>
           <h1>Modern Pakistani fashion, curated for today.</h1>
           <p className="lead">
-            Atlas Market blends heritage craft with contemporary styling. Explore
+            eBazar blends heritage craft with contemporary styling. Explore
             elevated ready-to-wear, curated by category and delivered with premium
             service.
           </p>
@@ -170,11 +170,11 @@ function Home({ categories, products, addToCart }) {
       <section className="logos" aria-label="Featured in">
         <span>Featured in</span>
         <div className="logo-row">
-          <p>Vogue Lab</p>
-          <p>Studio Nine</p>
-          <p>Modernist</p>
-          <p>Retail Week</p>
-          <p>Design Daily</p>
+          <p>Dawn Style</p>
+          <p>Hum Bride</p>
+          <p>Fashion Pakistan</p>
+          <p>Sunday Magazine</p>
+          <p>Wardrobe Edit</p>
         </div>
       </section>
 
@@ -262,7 +262,7 @@ function Home({ categories, products, addToCart }) {
       <section className="section testimonials">
         <div className="section-head">
           <h2>Trusted by modern retailers</h2>
-          <p>Design-forward teams shipping faster with Atlas Market.</p>
+          <p>Design-forward teams shipping faster with eBazar.</p>
         </div>
         <div className="testimonial-grid">
           {testimonials.map((item) => (
